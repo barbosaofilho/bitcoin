@@ -3,7 +3,7 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#include <bitcoin-build-config.h> // IWYU pragma: keep
+#include <bitcoin-build-config.h>
 
 #include <wallet/rpc/wallet.h>
 
@@ -18,6 +18,7 @@
 #include <util/translation.h>
 #include <wallet/context.h>
 #include <wallet/export.h>
+#include <wallet/migration.h>
 #include <wallet/receive.h>
 #include <wallet/rpc/util.h>
 #include <wallet/scan.h>
@@ -528,6 +529,8 @@ RPCMethod simulaterawtransaction()
     const std::shared_ptr<const CWallet> rpc_wallet = GetWalletForJSONRPCRequest(request);
     if (!rpc_wallet) return UniValue::VNULL;
     const CWallet& wallet = *rpc_wallet;
+
+    CheckDeprecatedWatchonlyOption(wallet, request.params[1], "include_watchonly");
 
     LOCK(wallet.cs_wallet);
 

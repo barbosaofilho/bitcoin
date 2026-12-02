@@ -2,7 +2,7 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#include <bitcoin-build-config.h> // IWYU pragma: keep
+#include <bitcoin-build-config.h>
 
 #include <httpserver.h>
 
@@ -89,7 +89,7 @@ bool HTTPServer::ClientAllowed(const CNetAddr& netaddr) const
 /** Initialize ACL list for HTTP server */
 bool HTTPServer::InitHTTPAllowList()
 {
-    // Must be run before StartSocketThreads() because ThreadSocketHandler()
+    // Must be run before StartSocketsThreads() because ThreadSocketHandler()
     // will check m_allow_subnets from the I/O thread.
     Assume(!m_thread_socket_handler.joinable());
 
@@ -124,7 +124,7 @@ std::string_view RequestMethodString(HTTPRequestMethod m)
     case PUT: return "PUT";
     case UNKNOWN: return "unknown";
     } // no default case, so the compiler can warn about missing cases
-    assert(false);
+    AssertUnreachable();
 }
 
 static void WriteNoStoreErrorReply(HTTPRequest& req, HTTPStatusCode status, std::string_view reply = {})
